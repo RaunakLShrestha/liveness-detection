@@ -1,58 +1,57 @@
 # Face Liveness Detection
 
-This project contains a Streamlit app and a FastAPI backend for face liveness detection using the trained model in `best.pt`.
+Real-time face liveness detection (live vs spoof) with a lightweight YOLO-based classifier.
 
-## Project Structure
+Features
+- Live demo UI via Streamlit (`app.py`).
+- Programmatic inference and streaming via FastAPI (`api.py`).
+- Model weights: `best.pt` (PyTorch) and `best.onnx` (exported).
 
-- `api.py` - FastAPI backend
-- `app.py` - Streamlit UI
-- `best.pt` - model weights used by both apps
-- `best.onnx` - exported ONNX model
-- `dataset/` - training and validation images
-- `runs/` - YOLO training outputs
-
-## Setup
-
-1. Open a terminal in the project folder.
-2. Activate the virtual environment:
+Quick Start
+1. Create and activate a Python virtual environment.
 
 ```powershell
-& D:\prixa\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-3. Install dependencies if needed:
+2. Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## Run the Streamlit App
-
-From the `face detection` folder:
+3. Run the Streamlit demo (from the `face detection` folder):
 
 ```powershell
-cd "D:\prixa\face detection"
 streamlit run app.py
 ```
 
-Then open the app in your browser at the address shown by Streamlit.
-
-## Run the API
-
-From the `face detection` folder:
+4. Run the API server:
 
 ```powershell
-cd "D:\prixa\face detection"
 uvicorn api:app --reload --port 8000
 ```
 
-The API health check will be available at:
+API Endpoints
+- `GET /` — health check (model and class names).
+- `POST /predict/image` — upload an image file (form `file`) → returns `faces`, `face_count`, and `annotated_image` (base64 JPEG).
+- `GET /stream/webcam` — MJPEG webcam stream with live/spoof overlays.
+- `GET /metrics` — simple counts/percentages for recent predictions.
 
-```text
-http://localhost:8000/
-```
+Project Layout (key files)
+- `api.py` — FastAPI inference + webcam stream.
+- `app.py` — Streamlit demo UI.
+- `best.pt`, `best.onnx` — trained model weights.
+- `dataset/` — training & validation images (live / spoof).
+- `train.ipynb`, `evaluate.ipynb`, `webcam.ipynb` — notebooks for training and evaluation.
 
-## Notes
+Training
+- Use `train.ipynb` to train or fine-tune the model on `dataset/`.
+- YOLO outputs are stored in `runs/` (ignored by `.gitignore`).
 
-- Keep `best.pt` in place, because both entry points load it directly.
-- `runs/` is created by YOLO during training and does not need to be committed.
+Notes
+- Keep `best.pt` available for the apps to load. Large model files are ignored by `.gitignore`.
+- The API returns an annotated image as base64 for easy embedding in UIs.
+
+If you'd like, I can add example `curl` requests for the API or a short demo notebook for inference.
