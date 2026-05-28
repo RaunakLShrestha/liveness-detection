@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dylib
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+venv.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Byte-compiled / optimized / DLL files
+*.pyc
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# VS Code
+.vscode/
+
+# IDEs
+.idea/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Model and large artifact files
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.ckpt
+
+# Training outputs
+runs/
+results/
+
+# Streamlit / temp
+.streamlit/
+
+# Misc
+.env
+*.sqlite3
+how to run
+
+# Dataset
+dataset/
+
+# Keep requirements
+!.gitignore

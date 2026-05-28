@@ -1,0 +1,6 @@
+@echo off
+echo Starting FastAPI backend...
+start cmd /k "uvicorn api:app --reload --port 8000"
+timeout /t 3
+echo Starting Streamlit frontend...
+start cmd /k "streamlit run app.py"

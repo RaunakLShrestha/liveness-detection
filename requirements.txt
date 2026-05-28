@@ -1,0 +1,16 @@
+ultralytics
+mediapipe==0.10.14
+opencv-python
+torch
+torchvision
+numpy
+streamlit
+streamlit-webrtc
+av
+fastapi
+uvicorn[standard]
+requests
+Pillow
+python-multipart
+onnxruntime
+notebook
