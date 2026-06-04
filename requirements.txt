@@ -4,6 +4,7 @@ opencv-python
 torch
 torchvision
 numpy
+pandas
 streamlit
 streamlit-webrtc
 av

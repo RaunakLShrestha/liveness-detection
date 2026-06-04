@@ -35,6 +35,7 @@ pip-wheel-metadata/
 
 # Logs
 *.log
+logs/
 
 # System files
 .DS_Store
@@ -46,18 +47,34 @@ Thumbs.db
 *.onnx
 *.tflite
 *.ckpt
+*.engine
+*.mlpackage
+*.npy
+*.npz
 
 # Training outputs
 runs/
 results/
+outputs/
+weights/
 
 # Streamlit / temp
 .streamlit/
 
 # Misc
 .env
+.env.*
+!.env.example
 *.sqlite3
 how to run
+
+# Local media and uploads
+uploads/
+captures/
+*.mp4
+*.avi
+*.mov
+*.mkv
 
 # Dataset
 dataset/
